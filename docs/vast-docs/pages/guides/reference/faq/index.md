@@ -1,0 +1,40 @@
+# FAQ Overview
+Source: https://docs.vast.ai/guides/reference/faq/index
+
+Find answers to common questions about Vast.ai
+
+Browse our frequently asked questions organized by topic.
+
+<CardGroup>
+  <Card title="General" icon="circle-info" href="/guides/reference/faq/general">
+    Platform basics, advantages, and how Vast.ai works
+  </Card>
+
+  <Card title="Instances" icon="server" href="/guides/reference/faq/instances">
+    Creating, managing, and configuring GPU instances
+  </Card>
+
+  <Card title="Rental Types" icon="tag" href="/guides/reference/faq/rental-types">
+    On-demand vs interruptible instances and pricing
+  </Card>
+
+  <Card title="Jupyter & SSH" icon="terminal" href="/guides/reference/faq/jupyter-ssh">
+    Connecting to instances via Jupyter and SSH
+  </Card>
+
+  <Card title="Billing" icon="dollar" href="/guides/reference/faq/billing">
+    Details about billing, pricing, and balance notifications
+  </Card>
+
+  <Card title="Security" icon="shield" href="/guides/reference/faq/security">
+    Data protection and platform security
+  </Card>
+
+  <Card title="Technical" icon="gear" href="/guides/reference/faq/technical">
+    DLPerf scores, Docker, and advanced topics
+  </Card>
+
+  <Card title="Networking" icon="wifi" href="/guides/reference/faq/networking">
+    Configuring port mapping on your templates
+  </Card>
+</CardGroup>

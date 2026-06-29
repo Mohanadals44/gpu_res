@@ -1,0 +1,43 @@
+# vastai show maints
+Source: https://docs.vast.ai/cli/reference/show-maints
+
+Host command
+
+Show maintenance information for host machines
+
+<Note>This is a **host** command, used for managing machines you are renting out on Vast.ai.</Note>
+
+## Usage
+
+```bash theme={null}
+vastai show maints -ids 'machine_id_1' [OPTIONS]
+vastai show maints -ids 'machine_id_1, machine_id_2' [OPTIONS]
+```
+
+## Options
+
+<ParamField type="string">
+  comma seperated string of machine\_ids for which to get maintenance information
+</ParamField>
+
+<ParamField type="boolean">
+  only display numeric ids of the machines in maintenance (alias: `--quiet`)
+</ParamField>
+
+## Examples
+
+```bash theme={null}
+vastai show maints
+```
+
+## Global Options
+
+The following options are available for all commands:
+
+| Option          | Description                                           |
+| --------------- | ----------------------------------------------------- |
+| `--url URL`     | Server REST API URL                                   |
+| `--retry N`     | Retry limit                                           |
+| `--raw`         | Output machine-readable JSON                          |
+| `--explain`     | Verbose explanation of API calls                      |
+| `--api-key KEY` | API key (defaults to `~/.config/vastai/vast_api_key`) |
