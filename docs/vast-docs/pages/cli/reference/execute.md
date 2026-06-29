@@ -1,0 +1,76 @@
+# vastai execute
+Source: https://docs.vast.ai/cli/reference/execute
+
+
+
+Execute a (constrained) remote command on a machine
+
+## Usage
+
+```bash theme={null}
+vastai execute id COMMAND
+```
+
+## Arguments
+
+<ParamField type="integer">
+  id of instance to execute on
+</ParamField>
+
+<ParamField type="string">
+  bash command surrounded by single quotes
+</ParamField>
+
+## Options
+
+<ParamField type="string">
+  try to schedule a command to run hourly, daily, or monthly. Valid values are HOURLY, DAILY, WEEKLY  For ex. `--schedule` DAILY Choices: `HOURLY`, `DAILY`, `WEEKLY`
+</ParamField>
+
+<ParamField type="string">
+  Start date/time in format 'YYYY-MM-DD HH:MM:SS PM' (UTC). Default is now. (optional)
+</ParamField>
+
+<ParamField type="string">
+  End date/time in format 'YYYY-MM-DD HH:MM:SS PM' (UTC). Default is 7 days from now. (optional)
+</ParamField>
+
+<ParamField type="integer">
+  Day of week you want scheduled job to run on (0-6, where 0=Sunday) or "\*". Default will be 0. For ex. `--day` 0
+</ParamField>
+
+<ParamField type="integer">
+  Hour of day you want scheduled job to run on (0-23) or "\*" (UTC). Default will be 0. For ex. `--hour` 16
+</ParamField>
+
+## Description
+
+Available commands:
+
+| Command | Description                               |
+| ------- | ----------------------------------------- |
+| `ls`    | List directory contents                   |
+| `rm`    | Remove files or directories               |
+| `du`    | Summarize device usage for a set of files |
+
+Returns the output of the command executed on the instance. May take a few seconds to retrieve results.
+
+## Examples
+
+```bash theme={null}
+vastai execute 99999 'ls -l -o -r'
+vastai execute 99999 'rm -r home/delete_this.txt'
+vastai execute 99999 'du -d2 -h'
+```
+
+## Global Options
+
+The following options are available for all commands:
+
+| Option          | Description                                           |
+| --------------- | ----------------------------------------------------- |
+| `--url URL`     | Server REST API URL                                   |
+| `--retry N`     | Retry limit                                           |
+| `--raw`         | Output machine-readable JSON                          |
+| `--explain`     | Verbose explanation of API calls                      |
+| `--api-key KEY` | API key (defaults to `~/.config/vastai/vast_api_key`) |

@@ -1,0 +1,91 @@
+# Stable Diffusion
+Source: https://docs.vast.ai/stable-diffusion
+
+
+
+Stable Diffusion is a deep learning, text-to-image model that has been publicly released. It uses a variant of the diffusion model called latent diffusion. There are a few popular Open Source repos that create an easy to use web interface for typing in the prompts, managing the settings and seeing the images.
+
+This guide will use the webui Github repo maintained by Automatic111 [here](https://github.com/AUTOMATIC1111/stable-diffusion-webui). The docker image used comes pre-loaded with Stable Diffusion v2.1, and it is possible to upload other models once you have the instance up and running. The recommend template will also setup Jupyter so you can use a web browser to download and upload files to the instance.
+
+For all questions or issues with the web GUI, the project has a [readme](https://github.com/AUTOMATIC1111/stable-diffusion-webui) with links.
+
+## 1) Setup your Vast account
+
+The first thing to do if you are new to Vast is to create an account. Then head to the Billing tab and add credits. This is pretty self-explanatory. Vast uses Stripe to processes credit card payments and also accepts major cryptocurrencies through Crypto.com. \$20 should be enough to start. You pre-buy credits on Vast and then spend them down.
+
+## 2) Pick the webui template
+
+Click on the Change template button from the create page. Then click on the edit button on the Stable Diffusion template. We will need to set a username and password, so it is very important that we *edit* our template to set a username and password first.
+
+<Frame>
+  ![Stablediffusionedit](https://vast.ai/uploads/StableDiffusion/StableDiffusionEdit.png "Stablediffusionedit")
+</Frame>
+
+## 3) Set your username and password
+
+>
+
+To set your username and password, go to the beginning of the Docker Options and add the arguments
+
+```text Text theme={null}
+ -e WEB_USER=YOUR_USERNAME -e WEB_PASSWORD=YOUR_PASSWORD
+```
+
+as shown below.
+
+<Frame>
+  ![Stablediffusionoptions](https://vast.ai/uploads/StableDiffusion/StableDiffusionOptions.png)
+</Frame>
+
+You can also add the variables one by one in the env input
+
+<Frame>
+  ![Stablediffusionenv](https://vast.ai/uploads/StableDiffusion/StableDiffusionEnv.png)
+</Frame>
+
+## 4) Pick a GPU offer
+
+Stable Diffusion can only run on a 1X GPU so select 1X from the filter menu on the top nav. This will then update the interface to show 1X GPU offers. Note that some Stable Diffusion models require large amounts of GPU VRAM. For max settings, you want more GPU RAM. Use the GPU RAM slider in the interface to find offers with over 20GB. We recommend an A6000, A40 or A100 if you want to max the Stable Diffusion settings.
+
+<Frame>
+  ![Spaces Mgwtdaam0Bo2Skpvyo6Q Uploads Pyphz4Oz3M2Fz8Kwl7Wo Stable Diffusion Gpu Selection](https://vast.ai/uploads/crawl/spaces_mgwtdaam0bo2skpvyo6q_uploads_pyphz4oz3m2fz8kwl7wo_stable_diffusion_gpu_selection.png)
+</Frame>
+
+If available, it is also best to pick a host with the datacenter label, as those machines are more reliable.
+
+Click the blue RENT button to spin up the instance. You can then watch progress from the instance tab.
+
+## 5) Connect and start making art
+
+The instance can take 3-5 minutes to start. Once it is ready a blue connect button will appear. Click on that to open the web gui.
+
+<Warning>
+  **WARNING**<br />
+  The web gui can take an additional 1-2 minutes to load. If you click on the connect button and get a blank page or error, simply wait 1-2 minutes and reload the page.
+</Warning>
+
+And there you go! Please read the [Automatic111 documentation](https://github.com/AUTOMATIC1111/stable-diffusion-webui) for how the web GUI works.
+
+There are buttons to save and download the artwork, and also to zip it up.
+
+<Frame>
+  ![Spaces Mgwtdaam0Bo2Skpvyo6Q Uploads Klcmg0Mgpmu9Bmipwvsv Stable Diffusion Working](https://vast.ai/uploads/crawl/spaces_mgwtdaam0bo2skpvyo6q_uploads_klcmg0mgpmu9bmipwvsv_stable_diffusion_working.png)
+</Frame>
+
+## 6) Upload other model checkpoints
+
+The recommended template has both SSH and Jupyter HTTPS launch modes enabled. To upload a model checkpoint, the simplest way is to click on the Jupyter button on the instances card to open Jupyter and then to upload the .ckpt file to the /workspace/stable-diffusion-webui/models/Stable-diffusion directory.
+
+The Jupyter HTTPS launch mode will require you to install a certificate on your local machine. On macOS, this is not optional. Windows and Linux will show an error if the cert is not installed but there is a way to click through the error. To install the Jupyter certificate for Vast, follow the instructions [here](/guides/instances/jupyter).
+
+To use SSH, you will need to create an SSH key and upload the public portion to Vast. Learn more [here](/guides/instances/sshscp).
+
+For Linux/macOS users, SCP will also work.
+
+## 7) Done? Destroy the instance
+
+After you generate your artwork and are done with the instance, you have a few options. If you STOP the instance using the stop button, you will no longer pay the hourly GPU charges. **However you will still incur storage charges** because the data is still stored on the host machine. When you hit the START button to restart the instance, you are also not guaranteed that you can rent the GPU as someone else might have rented it while it was stopped. We don't recommend that you stop an instance once done.
+
+To incur no other charges you have to DESTROY the instance using the trash can icon. **We recommend you destroy instances** so as not to incur storage charges while you are not using the system.
+
+Have fun!
